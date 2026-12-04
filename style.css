@@ -1,8 +1,8 @@
 :root {
---bg-main: #163159;
---bg-panel: rgba(24, 52, 92, 0.9);
---bg-card: #1e4073;
---border-color: rgba(56, 189, 248, 0.25);
+  --bg-main: #091733;
+  --bg-panel: rgba(11, 27, 58, 0.92);
+  --bg-card: #0e224a;
+  --border-color: rgba(56, 189, 248, 0.25);
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --accent-primary: #38bdf8;
@@ -17,7 +17,7 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: radial-gradient(circle at 50% 45%, #19355c 0%, #0c192c 68%, #08111f 100%);
+  background: radial-gradient(circle at 50% 45%, #0d2045 0%, #071229 68%, #040b1a 100%);
   color: var(--text-primary);
   height: 100vh;
   display: flex;
@@ -29,8 +29,8 @@ body {
 .topbar {
   height: 64px;
   padding: 0 24px;
- background: #183561;
- border-bottom: 1px solid var(--border-color);
+  background: #0b1c3d;
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -84,7 +84,7 @@ body {
 
 .lang-switcher {
   display: flex;
-  background: #161f30;
+  background: #081329;
   padding: 3px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
@@ -134,7 +134,7 @@ body {
 
 /* Левая панель */
 .sidebar {
-  background: #142c52;
+  background: #0a1936;
   border-right: 1px solid var(--border-color);
   padding: 16px;
   overflow-y: auto;
@@ -175,8 +175,8 @@ body {
 }
 
 .section-item.active {
-  background: rgba(14, 165, 233, 0.12);
-  border-color: rgba(14, 165, 233, 0.35);
+  background: rgba(14, 165, 233, 0.14);
+  border-color: rgba(14, 165, 233, 0.38);
   color: #fff;
   font-weight: 600;
 }
@@ -184,8 +184,8 @@ body {
 /* 3D Вьюпорт */
 .viewport-container {
   position: relative;
- background: radial-gradient(circle at center, #2d62ad 0%, #193866 68%, #102445 100%);
- overflow: hidden;
+  background: radial-gradient(circle at center, #102752 0%, #091733 68%, #050d1f 100%);
+  overflow: hidden;
 }
 
 #canvas-3d {
@@ -288,7 +288,7 @@ body {
 .stage-btn.active[data-stage="1"] {
   background: rgba(245, 158, 11, 0.18);
   border-color: rgba(245, 158, 11, 0.4);
-  color: #fbbf24;
+  color: #fbbf44;
 }
 
 .stage-btn.active[data-stage="2"] {
@@ -299,7 +299,7 @@ body {
 
 /* Правая панель */
 .info-panel {
-  background: #0e1e36;
+  background: #08152e;
   border-left: 1px solid var(--border-color);
   padding: 20px;
   display: flex;
@@ -383,7 +383,7 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: rgba(15, 23, 42, 0.84);
+  background: rgba(10, 21, 46, 0.88);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(56, 189, 248, 0.35);
   color: #f8fafc;
@@ -392,7 +392,7 @@ body {
   padding: 4px 9px;
   border-radius: 6px;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
 .anat-pin::before {
