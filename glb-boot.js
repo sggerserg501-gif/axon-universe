@@ -11,6 +11,14 @@
     let isPaused = false;
     let zoom = 1;
 
+    // Сразу прячем старые кубики при загрузке страницы, чтобы они не мелькали
+    const hideLegacy = () => {
+      const oldCanvas = box.querySelector(':scope > canvas');
+      if (oldCanvas) oldCanvas.style.display = 'none';
+      if (window.GLB && window.GLB.div) window.GLB.div.style.display = 'none';
+    };
+    hideLegacy();
+
     if (btnFs && btnFs.parentElement && !document.getElementById('zoom-in-btn')) {
       const bar = btnFs.parentElement;
       const btnMinus = document.createElement('button');
@@ -32,8 +40,6 @@
         if (currentSrc) {
           zoom = Math.min(2.5, +(zoom + 0.2).toFixed(2));
           video.style.transform = `scale(${zoom})`;
-        } else {
-          box.dispatchEvent(new WheelEvent('wheel', { deltaY: -120, bubbles: true }));
         }
       });
 
@@ -41,8 +47,6 @@
         if (currentSrc) {
           zoom = Math.max(0.6, +(zoom - 0.2).toFixed(2));
           video.style.transform = `scale(${zoom})`;
-        } else {
-          box.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }));
         }
       });
     }
@@ -61,11 +65,19 @@
       background: 'transparent',
       mixBlendMode: 'lighten',
       display: 'none',
-      zIndex: '1',
+      zIndex: '2',
       pointerEvents: 'none',
       transition: 'transform 0.15s ease'
     });
     box.insertBefore(video, box.firstChild);
+
+    // Бесшовный перезапуск без микрозадержки на стыке
+    video.addEventListener('timeupdate', () => {
+      if (video.duration && video.currentTime >= video.duration - 0.08) {
+        video.currentTime = 0.02;
+        if (!isPaused) video.play().catch(() => {});
+      }
+    });
 
     box.addEventListener('wheel', (e) => {
       if (!currentSrc) return;
@@ -73,6 +85,7 @@
       zoom = Math.max(0.6, Math.min(2.5, +(zoom + (e.deltaY < 0 ? 0.15 : -0.15)).toFixed(2)));
       video.style.transform = `scale(${zoom})`;
     }, { passive: false });
+
     if (btnPause) {
       btnPause.addEventListener('click', () => {
         if (!currentSrc) return;
@@ -83,36 +96,37 @@
     }
 
     function getTargetVideo() {
-      const items = Array.from(document.querySelectorAll('#section-list .section-item, #section-list button, .tab-btn'));
-      const activeEl = items.find((el) => el.classList.contains('active'));
-      const activeIdx = items.indexOf(activeEl);
+      const list = document.getElementById('section-list');
+      const items = list ? Array.from(list.children) : [];
+      const activeEl = items.find((el) => el.classList.contains('active')) || document.querySelector('#section-list .active');
+      const activeIdx = activeEl ? items.indexOf(activeEl) : 0;
       const title = activeEl ? activeEl.textContent.toLowerCase() : '';
 
       const stages = Array.from(document.querySelectorAll('.stage-btn'));
       const activeStage = stages.findIndex((el) => el.classList.contains('active'));
       const isXray = btnXray && btnXray.classList.contains('active');
 
-      // 1. Позвоночник (все 3 стадии в 3D)
+      // 1. Позвоночник
       if ((activeIdx === 0 || title.includes('позвоночник') || title.includes('spine') || title.includes('columna') || title.includes('wirbelsäule') || title.includes('脊柱')) && !isXray) {
-        if (activeStage === 1) return 'spine_stage2.mp4';
-        if (activeStage === 2) return 'spine_stage3.mp4';
-        return 'spine.mp4';
+        if (activeStage === 1) return 'spine_stage2.mp4?v=3';
+        if (activeStage === 2) return 'spine_stage3.mp4?v=3';
+        return 'spine.mp4?v=3';
       }
 
-      // 9. Почки, 10. Печень, 11. Желудок — на всех стадиях
-      if (activeIdx === 8 || title.includes('почк') || title.includes('kidney') || title.includes('riñon') || title.includes('nieren') || title.includes('肾')) return 'kidney.mp4';
-      if (activeIdx === 9 || title.includes('печен') || title.includes('liver') || title.includes('hígado') || title.includes('leber') || title.includes('肝')) return 'liver.mp4';
-      if (activeIdx === 10 || title.includes('желуд') || title.includes('stomach') || title.includes('estómago') || title.includes('magen') || title.includes('胃')) return 'stomach.mp4';
+      // 9. Почки, 10. Печень, 11. Желудок
+      if (activeIdx === 8 || title.includes('почк') || title.includes('kidney') || title.includes('riñon') || title.includes('nieren') || title.includes('肾')) return 'kidney.mp4?v=3';
+      if (activeIdx === 9 || title.includes('печен') || title.includes('liver') || title.includes('hígado') || title.includes('leber') || title.includes('肝')) return 'liver.mp4?v=3';
+      if (activeIdx === 10 || title.includes('желуд') || title.includes('stomach') || title.includes('estómago') || title.includes('magen') || title.includes('胃')) return 'stomach.mp4?v=3';
 
       // Остальные разделы — на стадии "Норма" без рентгена
       if (activeStage > 0 || isXray) return '';
-      if (activeIdx === 1 || title.includes('головн') || title.includes('brain')) return 'brain.mp4';
-      if (activeIdx === 2 || title.includes('нейрон') || title.includes('neuron')) return 'neuron.mp4';
-      if (activeIdx === 3 || title.includes('сосуды мозга') || title.includes('vessels')) return 'vessels.mp4';
-      if (activeIdx === 4 || title.includes('шейн') || title.includes('cervical')) return 'cervical.mp4';
-      if (activeIdx === 5 || title.includes('сердц') || title.includes('heart')) return 'heart.mp4';
-      if (activeIdx === 6 || title.includes('вен') || title.includes('veins')) return 'veins.mp4';
-      if (activeIdx === 7 || title.includes('колен') || title.includes('knee') || title.includes('rodilla') || title.includes('knie') || title.includes('膝')) return 'knee.mp4';
+      if (activeIdx === 1 || title.includes('головн') || title.includes('brain')) return 'brain.mp4?v=3';
+      if (activeIdx === 2 || title.includes('нейрон') || title.includes('neuron')) return 'neuron.mp4?v=3';
+      if (activeIdx === 3 || title.includes('сосуды мозга') || title.includes('vessels')) return 'vessels.mp4?v=3';
+      if (activeIdx === 4 || title.includes('шейн') || title.includes('cervical')) return 'cervical.mp4?v=3';
+      if (activeIdx === 5 || title.includes('сердц') || title.includes('heart')) return 'heart.mp4?v=3';
+      if (activeIdx === 6 || title.includes('вен') || title.includes('veins')) return 'veins.mp4?v=3';
+      if (activeIdx === 7 || title.includes('колен') || title.includes('knee') || title.includes('rodilla') || title.includes('knie') || title.includes('膝')) return 'knee.mp4?v=3';
       return '';
     }
 
@@ -145,6 +159,6 @@
     setInterval(syncVideo, 150);
   }
 
-  if (document.readyState === 'complete') setTimeout(initVideoOrgans, 100);
-  else window.addEventListener('load', () => setTimeout(initVideoOrgans, 100));
+  if (document.readyState === 'complete') setTimeout(initVideoOrgans, 50);
+  else window.addEventListener('load', () => setTimeout(initVideoOrgans, 50));
 })();
