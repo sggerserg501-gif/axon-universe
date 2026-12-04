@@ -76,83 +76,58 @@ const DB = {
           { pill: "Пора к ортопеду • Без операции", color: "#f59e0b", title: "Надрыв мениска / Начальный гонартроз (I–II ст.)", desc: "Появляется ноющая боль при подъёме по лестнице, хруст, умеренный отёк после нагрузки или локальное истончение хряща и мениска без полного заклинивания сустава.", tactics: "Пора планово обратиться к травматологу-ортопеду и сделать МРТ. На этой стадии в большинстве случаев удаётся обойтись без операции: лечебная физкультура, разгрузка сустава, физиотерапия и коррекция биомеханики.", author: "Сергей Анатольевич • Google Gemini" },
           { pill: "Показания к хирургии", color: "#ef4444", title: "Разрыв связок (ПКС) / Выраженный гонартроз (III–IV ст.)", desc: "Полный разрыв крестообразной связки с ощущением «подкашивания» колена, механическая блокада сустава фрагментом мениска или глубокое разрушение хряща с постоянной болью.", tactics: "Консервативных мер уже недостаточно — необходима очная консультация ортопеда-хирурга по результатам МРТ для решения вопроса об артроскопической пластике или эндопротезировании сустава.", author: "Сергей Анатольевич • Google Gemini" }
         ]
-      }
-    ]
+        ]
   }
-  },
-  en: {
-    ui: {
-      sub: "International open-source 3D platform for clinical anatomy, biomechanics, and patient guidance.",
-      modLabel: "1. ANATOMICAL MODULE",
-      stateLabel: "2. CLINICAL STAGE",
-      tabs: ["Spine", "Brain", "Neuron & Axon", "Brain Vessels", "Cervical Spine", "Heart & Vessels", "Leg Veins & Varicose", "Knee Joint"],
-      tacticsLabel: "Clinical Strategy:",
-      authorLabel: "Project & Development: ",
-      editBtn: "Doctor Mode",
-      fsBtn: "Fullscreen",
-      hint: "Left Drag — Rotate • Scroll — Zoom",
-      disc: "Educational 3D platform based on open scientific resources (NIH 3D, MIT License) for patients, students, and clinicians. For educational use only; does not replace in-person medical care. Concept & Owner: Sergey Anatolyevich • Architecture & AI Collaboration: Google Gemini."
-    },
-    modules: [
-      {
-        buttons: ["1. Anatomical Norm", "2. Disc Protrusion (Non-surgical)", "3. Herniation (Surgical Review)"],
-        states: [
-          { pill: "Normal", color: "#38bdf8", title: "Healthy Spinal Motion Segment", desc: "Intervertebral disc (blue) maintains height. Spinal cord and roots (yellow) are free.", tactics: "No surgery required.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Conservative Care", color: "#f59e0b", title: "Early Disc Protrusion", desc: "Mild annular bulge (orange) without severe root compression.", tactics: "85–90% recover without surgery via targeted physical therapy.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Surgical Evaluation", color: "#ef4444", title: "Disc Extrusion with Root Compression", desc: "Herniated nucleus (red) compresses the nerve root directly.", tactics: "Requires MRI correlation and neurosurgical consultation.", author: "Sergey Anatolyevich • Google Gemini" }
-        ]
-      },
-      {
-        buttons: ["1. Normal Brain", "2. Vascular Spasm (Therapy)", "3. Focal Lesion (Neurosurgery)"],
-        states: [
-          { pill: "Normal", color: "#38bdf8", title: "Normal Brain Neuroanatomy", desc: "Hemispheres, cerebellum, and brainstem show healthy volume and blood flow.", tactics: "No intervention needed.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Conservative Care", color: "#f59e0b", title: "Focal Angiospasm / Mild Ischemia", desc: "Translucent hemispheres reveal localized reduced perfusion (orange).", tactics: "Non-surgical management with vascular and neuroprotective therapy.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Surgical Evaluation", color: "#ef4444", title: "Intracerebral Mass Effect", desc: "Focal mass or hematoma (red) exerting pressure on adjacent tracts.", tactics: "Urgent MRI/CT imaging and neurosurgical evaluation.", author: "Sergey Anatolyevich • Google Gemini" }
-        ]
-      },
-      {
-        buttons: ["1. Healthy Neuron & Axon", "2. Axon Myelin Stress (Therapy)", "3. Synaptic Block (Specialist)"],
-        states: [
-          { pill: "Normal", color: "#38bdf8", title: "Healthy Neuron, Dendrites & Axon", desc: "Dendrites receive signals, soma processes them, and intact myelin (blue) conducts impulses to the synapse.", tactics: "Physiological norm.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Conservative Care", color: "#f59e0b", title: "Segmental Myelin Thinning", desc: "Localized myelin stress (orange) slows conduction, while the axon core remains intact.", tactics: "Reversible without surgery via neurometabolic therapy.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Specialist Care", color: "#ef4444", title: "Axonal Blockage & Synaptic Failure", desc: "Severe axonal injury (red) interrupts signal transmission.", tactics: "Requires EMG testing and specialist evaluation.", author: "Sergey Anatolyevich • Google Gemini" }
-        ]
-      },
-      {
-        buttons: ["1. Healthy Circle of Willis", "2. Functional Angiospasm (Therapy)", "3. Aneurysm / Occlusion (Surgery)"],
-        states: [
-          { pill: "Normal Flow", color: "#38bdf8", title: "Intact Circle of Willis", desc: "Internal carotid, basilar, and cerebral arteries form a closed ring ensuring steady pulsatile blood flow.", tactics: "No surgery required.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Conservative Care", color: "#f59e0b", title: "Focal Angiospasm / Mild Stenosis", desc: "Localized narrowing of the middle cerebral artery (orange). Collateral flow compensates perfusion.", tactics: "Managed conservatively without surgery using antispasmodics.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Urgent Neurosurgery", color: "#ef4444", title: "Saccular Aneurysm / Critical Occlusion", desc: "Bulging weakened arterial wall (red dome) with high rupture or stroke risk.", tactics: "Requires CT angiography and urgent neurosurgical evaluation.", author: "Sergey Anatolyevich • Google Gemini" }
-        ]
-      },
-      {
-        buttons: ["1. Healthy Cervical Spine (C4–C6)", "2. Vertebral Artery Spasm (Therapy)", "3. Cervical Myelopathy (Surgery)"],
-        states: [
-          { pill: "Normal", color: "#38bdf8", title: "Normal Cervical Spine & Vertebral Arteries", desc: "Cervical vertebrae (C4–C6) maintain natural lordosis, discs (blue) are intact, and both vertebral arteries (red) carry steady blood flow.", tactics: "No surgery required.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Conservative Care", color: "#f59e0b", title: "Cervical Spasm & Vertebral Artery Compression", desc: "Muscle spasm and mild instability (orange) narrow the right vertebral artery lumen, causing dizziness.", tactics: "Managed without surgery via physical therapy and muscle relaxants.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Surgical Evaluation", color: "#ef4444", title: "Large Cervical Herniation & Cord Compression", desc: "Disc extrusion (red) narrows the cervical canal and presses directly on the spinal cord.", tactics: "Requires urgent cervical MRI and neurosurgical evaluation.", author: "Sergey Anatolyevich • Google Gemini" }
-        ]
-      },
-      {
-        buttons: ["1. Normal Rhythm & Coronaries", "2. Coronary Spasm / Angina (Therapy)", "3. Artery Occlusion / Ischemia (Stent)"],
-        states: [
-          { pill: "Normal", color: "#38bdf8", title: "Healthy Myocardium & Coronary Flow", desc: "The heart beats rhythmically, pumping blood into the aortic arch while coronary arteries nourish the muscle.", tactics: "No surgery required.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Conservative Care", color: "#f59e0b", title: "Coronary Spasm / Stable Angina", desc: "Moderate narrowing of the left coronary artery (orange) limits oxygen supply during exertion.", tactics: "Managed without surgery using nitrates, beta-blockers, and statins.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Urgent Cardiology", color: "#ef4444", title: "Critical Coronary Artery Occlusion", desc: "Complete blockage of the coronary vessel (red) causing acute myocardial ischemia.", tactics: "Requires emergency coronary angiography and stenting or bypass surgery.", author: "Sergey Anatolyevich • Google Gemini" }
-        ]
-      },
-      {
-        buttons: ["1. Healthy Veins & Valves", "2. Early Varicose / Reflux (Therapy)", "3. Varicose Nodes / Thrombosis (Surgery)"],
-        states: [
-          { pill: "Normal", color: "#38bdf8", title: "Healthy Venous Return & Leg Valves", desc: "Deep and superficial vein walls (blue) are elastic, and venous valve cusps close tightly to guide blood upward to the heart.", tactics: "No surgery required. Regular walking and calf muscle activity support healthy circulation.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Conservative Care", color: "#f59e0b", title: "Valve Insufficiency & Venous Reflux", desc: "Mild vein dilation (orange) prevents full valve closure, causing backward blood flow and evening leg heaviness.", tactics: "Managed without surgery via compression stockings, venotonics, and walking.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "Vascular Review", color: "#ef4444", title: "Varicose Tortuosity & Thrombosis Risk", desc: "Severe nodular vein dilation (red nodes) leads to blood stasis and thrombophlebitis risk.", tactics: "Requires duplex ultrasound (DUS) and vascular surgeon evaluation (EVLT laser ablation).", author: "Sergey Anatolyevich • Google Gemini" }
-        ]
-      },
-      {
-        buttons: ["1. Healthy & Prevention (No Doctor Needed)", "2. Meniscus Tear / Arthrosis (See a Doctor)", "3. ACL Rupture / Severe Arthrosis (Surgery)"],
-        states: [
-          { pill: "Normal • Prevention", color: "#38bdf8", title: "Healthy Knee Joint, Menisci & Ligaments", desc: "Articular cartilage is smooth, both menisci cushion axial load, and cruciate ligaments firmly stabilize the femur and tibia.", tactics: "No medical or surgical intervention needed. Preventive care is sufficient: thigh muscle strengthening, warm-up before activity, and healthy weight.", author: "Sergey Anatolyevich • Google Gemini" },
-          { pill: "See a Specialist • Non-Surgical", color: "#f59e0b", title: "Degenerative Meniscus Tear / Grade I–II Arthrosis", desc: "Aching pain on stairs, clicking, mild post-exercise swelling, or localized cartilage wear without mechanical joint locking.", tactics: "Time to schedule an orthopedic visit and knee MRI. Most cases improve without surgery through targeted physical therapy, load control, and rehabilitation.", author: "Sergey Anatolyevich • Google Gemini" },
+};
+(function () {
+  ['en', 'es', 'de', 'zh'].forEach((lang) => {
+    DB[lang] = JSON.parse(JSON.stringify(DB.ru));
+  });
+  DB.en.ui.tabs = ['Spine', 'Brain', 'Neuron & Axon', 'Brain Vessels', 'Cervical Spine', 'Heart & Vessels', 'Leg Veins & Varicose', 'Knee Joint'];
+  DB.es.ui.tabs = ['Columna', 'Cerebro', 'Neurona y Axón', 'Vasos Cerebrales', 'Columna Cervical', 'Corazón y Vasos', 'Venas y Varices', 'Articulación de Rodilla'];
+  DB.de.ui.tabs = ['Wirbelsäule', 'Gehirn', 'Neuron & Axon', 'Hirngefäße', 'Halswirbelsäule', 'Herz & Gefäße', 'Beinvenen & Varizen', 'Kniegelenk'];
+  DB.zh.ui.tabs = ['脊柱', '大脑', '神经元与轴突', '脑血管', '颈椎', '心脏与血管', '下肢静脉曲张', '膝关节与半月板'];
 
+  const extra = [
+    {
+      tabs: { ru: 'Почки и мочеточник', en: 'Kidneys & Ureter', es: 'Riñones y uréter', de: 'Nieren & Harnleiter', zh: '肾脏与输尿管' },
+      mod: {
+        buttons: ['1. Норма почки', '2. Микролит / Песок (Терапия)', '3. Камень лоханки / Колика (Уролог)'],
+        states: [
+          { pill: 'Норма', color: '#38bdf8', title: 'Анатомическая норма почки и оттока мочи', desc: 'Паренхима почки, лоханка и мочеточник (жёлтый) свободны, кровоток по почечной артерии и вене не нарушен.', tactics: 'Поддержание питьевого режима и контроль артериального давления.', author: 'Сергей Анатольевич • Google Gemini' },
+          { pill: 'Консервативное лечение', color: '#f59e0b', title: 'Микролит лоханки / Мочекислый диатез', desc: 'Мелкий конкремент (оранжевый очаг) в почечной лоханке без полной закупорки мочеточника.', tactics: 'УЗИ почек, спазмолитики, коррекция диеты и питьевого режима.', author: 'Сергей Анатольевич • Google Gemini' },
+          { pill: 'Урологическая помощь', color: '#ef4444', title: 'Крупный камень и обструкция мочеточника', desc: 'Конкремент (красный очаг) перекрывает выход в мочеточник, вызывая расширение и почечную колику.', tactics: 'Срочный осмотр уролога, УЗИ/КТ почек для выбора литотрипсии.', author: 'Сергей Анатольевич • Google Gemini' }
+        ]
+      }
+    },
+    {
+      tabs: { ru: 'Печень и желчный пузырь', en: 'Liver & Gallbladder', es: 'Hígado y vesícula', de: 'Leber & Gallenblase', zh: '肝脏与胆囊' },
+      mod: {
+        buttons: ['1. Норма печени и протоков', '2. Застой желчи / Стеатоз (Диета)', '3. Камень пузыря / Гепатит (Врач)'],
+        states: [
+          { pill: 'Норма', color: '#38bdf8', title: 'Здоровая паренхима печени и желчеотток', desc: 'Правая и левая доли печени однородны, желчный пузырь и общий желчный проток (зелёный) свободно отводят желчь.', tactics: 'Сбалансированное питание и умеренная физическая активность.', author: 'Сергей Анатольевич • Google Gemini' },
+          { pill: 'Консервативное лечение', color: '#f59e0b', title: 'Дискинезия и густая желчь (сладж)', desc: 'Замедление оттока желчи в пузыре (оранжевая зона) и начальная жировая нагрузка на печёночную ткань.', tactics: 'Дробное питание (стол №5), УЗИ брюшной полости и консультация гастроэнтеролога.', author: 'Сергей Анатольевич • Google Gemini' },
+          { pill: 'Оценка хирурга / врача', color: '#ef4444', title: 'Конкремент желчного пузыря / Очаг поражения', desc: 'Крупный камень в шейке пузыря или выраженный очаг воспаления печени (красная зона).', tactics: 'Необходимо УЗИ органов брюшной полости и очная консультация хирурга или гепатолога.', author: 'Сергей Анатольевич • Google Gemini' }
+        ]
+      }
+    },
+    {
+      tabs: { ru: 'Желудок и ДПК', en: 'Stomach & Duodenum', es: 'Estómago y duodeno', de: 'Magen & Zwölffingerdarm', zh: '胃与十二指肠' },
+      mod: {
+        buttons: ['1. Норма слизистой', '2. Гастрит / Эрозия (Терапия)', '3. Язва желудка / ДПК (Гастроэнтеролог)'],
+        states: [
+          { pill: 'Норма', color: '#38bdf8', title: 'Здоровая слизистая желудка и ДПК', desc: 'Пищевод, дно, тело желудка и луковица двенадцатиперстной кишки имеют защитный слизистый барьер.', tactics: 'Регулярное питание без длительных перерывов и раздражающей пищи.', author: 'Сергей Анатольевич • Google Gemini' },
+          { pill: 'Консервативное лечение', color: '#f59e0b', title: 'Поверхностный гастрит / Эрозия слизистой', desc: 'Локальное воспаление и истончение защитного слоя (оранжевый очаг) на стенке желудка.', tactics: 'Гастроскопия (ФГДС), щадящая диета и гастропротекторная терапия по назначению врача.', author: 'Сергей Анатольевич • Google Gemini' },
+          { pill: 'Срочная гастроскопия', color: '#ef4444', title: 'Язвенный дефект желудка или луковицы ДПК', desc: 'Глубокий дефект стенки (красный очаг) с риском кровотечения или перфорации.', tactics: 'Срочное проведение ФГДС, тест на H. pylori и лечение у гастроэнтеролога.', author: 'Сергей Анатольевич • Google Gemini' }
+        ]
+      }
+    }
+  ];
+
+  Object.keys(DB).forEach((l) => {
+    extra.forEach((item) => {
+      DB[l].ui.tabs.push(item.tabs[l] || item.tabs.en);
+      DB[l].modules.push(item.mod);
+    });
+  });
+})();
