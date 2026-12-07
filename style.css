@@ -122,4 +122,20 @@ button:hover { background: #e2e8f0; }
   .section-list { grid-template-columns: 1fr; }
   #canvas-3d { height: 540px; }
 }
+/* Режим проектора (во весь экран без прыжков) */
+#viewport-container:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  background: #0f172a;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+#viewport-container:fullscreen #canvas-3d {
+  flex: 1;
+  height: auto;
+}
+#viewport-container:fullscreen .viewport-hint {
+  color: #cbd5e1;
+}
 
