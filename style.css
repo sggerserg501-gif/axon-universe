@@ -7,21 +7,26 @@ body {
   line-height: 1.5;
   padding: 12px;
 }
-.wrap { max-width: 960px; margin: 0 auto; }
 
-header {
+.topbar {
+  max-width: 1100px;
+  margin: 0 auto 14px;
   background: #ffffff;
   border-radius: 14px;
   padding: 16px;
-  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
 h1 { font-size: 24px; color: #0f172a; margin-bottom: 4px; }
 .badge { background: #0284c7; color: #fff; font-size: 13px; padding: 3px 8px; border-radius: 6px; vertical-align: middle; }
-#sub { font-size: 16px; color: #475569; margin-bottom: 12px; }
+.subtitle { font-size: 16px; color: #475569; }
+.topbar-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lang-switcher { display: flex; gap: 6px; }
 
-.top-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.lang-bar { display: flex; gap: 6px; }
 button {
   font-family: inherit;
   font-size: 16px;
@@ -34,44 +39,52 @@ button {
   cursor: pointer;
 }
 button:hover { background: #e2e8f0; }
-.lang-btn.active, .mod-btn.active, .st-btn.active, .cam-btn.active, #xray-btn.active {
+.lang-btn.active, .section-btn.active, .stage-btn.active, .tool-btn.active {
   background: #0284c7;
   color: #ffffff;
   border-color: #0284c7;
 }
 
-.card {
+.workspace {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar, .viewport-container, .clinical-card, .medical-disclaimer {
   background: #ffffff;
   border-radius: 14px;
   padding: 16px;
-  margin-bottom: 14px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
-.sec-label { font-size: 14px; font-weight: 700; color: #0284c7; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
 
-#mod-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-@media (min-width: 640px) { #mod-tabs { grid-template-columns: repeat(3, 1fr); } }
-.mod-btn { text-align: left; font-size: 16px; padding: 12px; }
+.panel-header { font-size: 14px; font-weight: 700; color: #0284c7; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+.section-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 640px) { .section-list { grid-template-columns: repeat(3, 1fr); } }
+.section-btn { text-align: left; font-size: 16px; padding: 12px; }
 
-.cam-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.cam-btn, #xray-btn, #pause-btn, #zoom-in, #zoom-out, #fs-btn { padding: 8px 12px; font-size: 15px; }
-
-#canvas-wrap {
+#canvas-3d {
   position: relative;
   width: 100%;
-  height: 360px;
-  background: #0a1628;
+  height: 380px;
+  background: #000000;
   border-radius: 12px;
   overflow: hidden;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
-#canvas-3d { width: 100%; height: 100%; display: block; }
-#hint { font-size: 14px; color: #64748b; text-align: center; }
+#labels-layer { position: relative; pointer-events: none; }
 
-#state-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.st-btn { flex: 1 1 30%; min-width: 110px; }
+.camera-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.tool-btn { padding: 8px 12px; font-size: 15px; }
+.divider { width: 1px; height: 22px; background: #cbd5e1; margin: 0 2px; }
+.viewport-hint { font-size: 14px; color: #64748b; text-align: center; margin-bottom: 10px; }
 
-#state-pill {
+.stage-selector { display: flex; flex-wrap: wrap; gap: 8px; }
+.stage-btn { flex: 1 1 30%; min-width: 110px; }
+
+.status-pill {
   display: inline-block;
   font-size: 14px;
   font-weight: 700;
@@ -81,25 +94,18 @@ button:hover { background: #e2e8f0; }
   color: #0369a1;
   margin-bottom: 8px;
 }
-#state-title { font-size: 21px; color: #0f172a; margin-bottom: 8px; }
-#state-desc { font-size: 18px; color: #334155; margin-bottom: 12px; }
+#info-title { font-size: 21px; color: #0f172a; margin-bottom: 8px; }
+.clinical-desc { font-size: 18px; color: #334155; margin-bottom: 12px; }
 
-.tactics-box {
+.care-box {
   background: #f0f9ff;
   border-left: 4px solid #0284c7;
   padding: 12px 14px;
   border-radius: 8px;
   margin-bottom: 12px;
 }
-#tactics-label { font-weight: 700; color: #0369a1; display: block; margin-bottom: 4px; }
-#state-tactics { font-size: 17px; color: #1e293b; }
+.care-title { font-weight: 700; color: #0369a1; margin-bottom: 4px; }
+#info-tactics { font-size: 17px; color: #1e293b; }
 
-.author-line { font-size: 15px; color: #64748b; }
-footer {
-  font-size: 14px;
-  color: #475569;
-  background: #ffffff;
-  border-radius: 14px;
-  padding: 14px 16px;
-  line-height: 1.5;
-}
+.author-meta { font-size: 15px; color: #64748b; }
+.medical-disclaimer { margin-top: 12px; font-size: 14px; color: #475569; line-height: 1.5; }
