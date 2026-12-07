@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OpenNeuroAtlas 3D — Clinical Anatomy Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenNeuroAtlas 3D — Образовательный 3D-атлас анатомии</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,8 +11,8 @@
     <div class="brand">
       <div class="brand-logo"></div>
       <div>
-        <h1>OpenNeuroAtlas <span class="badge">3D CLINICAL</span></h1>
-        <p class="subtitle" id="ui-sub">Международная образовательная платформа клинической анатомии</p>
+        <h1>OpenNeuroAtlas <span class="badge">3D ATLAS</span></h1>
+        <p class="subtitle" id="ui-sub">Открытый образовательный 3D-атлас строения тела человека</p>
       </div>
     </div>
 
@@ -24,7 +24,7 @@
         <button class="lang-btn" data-lang="de">DE</button>
         <button class="lang-btn" data-lang="zh">ZH</button>
       </div>
-      <button class="btn-outline" id="btn-doctor">🩺 Режим врача</button>
+      <button class="btn-outline" id="btn-doctor">🎓 Подробный режим</button>
     </div>
   </header>
 
@@ -42,12 +42,12 @@
         <button class="tool-btn" id="cam-side">Сбоку</button>
         <button class="tool-btn" id="cam-top">Сверху</button>
         <div class="divider"></div>
-        <button class="tool-btn xray-btn" id="toggle-xray">🩻 Рентген</button>
+        <button class="tool-btn xray-btn" id="toggle-xray">🩻 Прозрачность</button>
         <button class="tool-btn" id="toggle-pause">⏸ Пауза</button>
         <button class="tool-btn" id="toggle-fs">⛶</button>
       </div>
 
-      <div class="viewport-hint" id="ui-hint">ЛКМ — вращение • Колесико — масштаб</div>
+      <div class="viewport-hint" id="ui-hint">Управление: вращение и масштаб</div>
 
       <div class="stage-selector" id="stage-selector">
         <button class="stage-btn active" data-stage="0" id="stage-btn-0"></button>
@@ -63,17 +63,23 @@
         <p class="clinical-desc" id="info-desc"></p>
 
         <div class="care-box">
-          <div class="care-title" id="ui-tactics-label">Клиническая тактика:</div>
+          <div class="care-title" id="ui-tactics-label">Особенности и нагрузка:</div>
           <p id="info-tactics"></p>
         </div>
 
         <div class="author-meta">
-          <span id="ui-author-label">Редактор / Консультант: </span>
-          <strong id="info-author">OpenNeuroAtlas</strong>
+          <span id="ui-author-label">Проект и 3D-визуализация: </span>
+          <strong id="info-author">OpenNeuroAtlas (Лицензия MIT)</strong>
         </div>
       </div>
 
-      <footer class="medical-disclaimer" id="ui-disc"></footer>
+      <footer class="medical-disclaimer" id="ui-disc">
+        Внимание: сайт носит исключительно образовательный и ознакомительный характер. Информация не является медицинской консультацией, диагнозом или руководством к лечению. При любых жалобах обратитесь к врачу.
+      </footer>
+
+      <div style="margin-top: 12px; padding: 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; color: #475569; line-height: 1.45;">
+        <strong>Отказ от ответственности (Лицензия MIT):</strong> OpenNeuroAtlas — открытый научно-популярный визуальный атлас. Автор проекта не является медицинским работником и не оказывает медицинских услуг. Все материалы предназначены только для наглядного изучения анатомии.
+      </div>
     </aside>
   </main>
 
