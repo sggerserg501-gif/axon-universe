@@ -25,7 +25,6 @@ body {
   overflow: hidden;
 }
 
-/* Верхняя панель */
 .topbar {
   height: 64px;
   padding: 0 24px;
@@ -124,8 +123,6 @@ body {
   border-color: var(--accent-primary);
   background: #f0f9ff;
 }
-
-/* Основная сетка */
 .workspace {
   flex: 1;
   display: grid;
@@ -133,7 +130,6 @@ body {
   height: calc(100vh - 64px);
 }
 
-/* Левая панель */
 .sidebar {
   background: #ffffff;
   border-right: 1px solid var(--border-color);
@@ -182,7 +178,6 @@ body {
   font-weight: 700;
 }
 
-/* 3D Вьюпорт — оставляем тёмно-сапфировым для идеальной прозрачности .mp4 */
 .viewport-container {
   position: relative;
   background: radial-gradient(circle at center, #132e63 0%, #0b1c3d 70%, #061024 100%);
@@ -250,8 +245,6 @@ body {
   color: rgba(226, 232, 240, 0.85);
   pointer-events: none;
 }
-
-/* Переключатель стадий */
 .stage-selector {
   position: absolute;
   bottom: 20px;
@@ -300,7 +293,6 @@ body {
   color: #991b1b;
 }
 
-/* Правая панель */
 .info-panel {
   background: #ffffff;
   border-left: 1px solid var(--border-color);
@@ -374,7 +366,6 @@ body {
   border-top: 1px solid var(--border-color);
 }
 
-/* Анатомические 3D-выноски */
 #labels-layer {
   position: absolute;
   inset: 0;
@@ -408,8 +399,6 @@ body {
   background: #0284c7;
   box-shadow: 0 0 6px #0284c7;
 }
-
-/* Мобильная адаптация — крупный читаемый шрифт и удобные кнопки для телефона */
 @media (max-width: 960px) {
   body {
     overflow-y: auto;
