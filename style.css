@@ -109,3 +109,17 @@ button:hover { background: #e2e8f0; }
 
 .author-meta { font-size: 15px; color: #64748b; }
 .medical-disclaimer { margin-top: 12px; font-size: 14px; color: #475569; line-height: 1.5; }
+/* Широкий вид для компьютера и ноутбука (телефонный вид не затрагивается) */
+@media (min-width: 1024px) {
+  .topbar { max-width: 1560px; }
+  .workspace {
+    max-width: 1560px;
+    display: grid;
+    grid-template-columns: 240px 1fr 390px;
+    align-items: start;
+    gap: 16px;
+  }
+  .section-list { grid-template-columns: 1fr; }
+  #canvas-3d { height: 540px; }
+}
+
