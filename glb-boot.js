@@ -135,7 +135,7 @@
       const oldCanvas = box.querySelector(':scope > canvas');
       if (window.GLB && window.GLB.div) window.GLB.div.style.display = 'none';
 
-      if (target) {
+     if (target) {
         if (oldCanvas) oldCanvas.style.display = 'none';
         if (labelsLayer) labelsLayer.style.display = 'none';
         if (currentSrc !== target) {
@@ -144,11 +144,14 @@
           zoom = 1;
           video.style.transform = 'scale(1)';
 
-                if (target.startsWith('heart.mp4')) {
+                      if (target.startsWith('heart.mp4')) {
             video.style.filter = 'brightness(1.38) contrast(1.08)';
+          } else if (target.startsWith('knee.mp4')) {
+            video.style.filter = 'brightness(1.28) contrast(1.12)';
           } else {
             video.style.filter = 'none';
           }
+
 
           video.src = target;
           video.style.display = 'block';
