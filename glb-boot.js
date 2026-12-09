@@ -144,14 +144,11 @@
           zoom = 1;
           video.style.transform = 'scale(1)';
 
-                   if (target.startsWith('heart.mp4')) {
+                if (target.startsWith('heart.mp4')) {
             video.style.filter = 'brightness(1.38) contrast(1.08)';
-          } else if (target.startsWith('knee.mp4')) {
-            video.style.filter = 'brightness(1.02) contrast(1.32)';
           } else {
             video.style.filter = 'none';
           }
-
 
           video.src = target;
           video.style.display = 'block';
