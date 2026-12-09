@@ -143,6 +143,18 @@
           isPaused = false;
           zoom = 1;
           video.style.transform = 'scale(1)';
+
+          // Точная цветокоррекция прямо в браузере (без пересъёмки в Blender)
+          if (target.startsWith('heart.mp4')) {
+            // Сочный глубокий красный с живым контрастом (убираем "замшу")
+            video.style.filter = 'contrast(1.38) saturate(1.75) brightness(0.84) hue-rotate(-6deg)';
+          } else if (target.startsWith('knee.mp4')) {
+            // Убираем белую люминесценцию, проявляем рельеф костей и хрящей
+            video.style.filter = 'brightness(0.80) contrast(1.22) sepia(0.16)';
+          } else {
+            video.style.filter = 'none';
+          }
+
           video.src = target;
           video.style.display = 'block';
           video.play().catch(() => {});
@@ -151,6 +163,7 @@
         currentSrc = '';
         video.pause();
         video.style.display = 'none';
+        video.style.filter = 'none';
         if (oldCanvas) oldCanvas.style.display = 'block';
         if (labelsLayer) labelsLayer.style.display = 'block';
       }
