@@ -144,12 +144,14 @@
           zoom = 1;
           video.style.transform = 'scale(1)';
 
-          // Для нового heart.mp4 фильтр отключён — цвета идут напрямую из Blender
-          if (target.startsWith('knee.mp4')) {
+                   if (target.startsWith('heart.mp4')) {
+            video.style.filter = 'brightness(1.22) contrast(1.06)';
+          } else if (target.startsWith('knee.mp4')) {
             video.style.filter = 'brightness(1.02) contrast(1.32)';
           } else {
             video.style.filter = 'none';
           }
+
 
           video.src = target;
           video.style.display = 'block';
