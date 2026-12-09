@@ -124,7 +124,7 @@
       if (activeIdx === 2 || title.includes('нейрон') || title.includes('neuron')) return 'neuron.mp4?v=3';
       if (activeIdx === 3 || title.includes('сосуды мозга') || title.includes('vessels')) return 'vessels.mp4?v=3';
       if (activeIdx === 4 || title.includes('шейн') || title.includes('cervical')) return 'cervical.mp4?v=3';
-      if (activeIdx === 5 || title.includes('сердц') || title.includes('heart')) return 'heart.mp4?v=3';
+      if (activeIdx === 5 || title.includes('сердц') || title.includes('heart')) return 'heart.mp4?v=4';
       if (activeIdx === 6 || title.includes('вен') || title.includes('veins')) return 'veins.mp4?v=3';
       if (activeIdx === 7 || title.includes('колен') || title.includes('knee') || title.includes('rodilla') || title.includes('knie') || title.includes('膝')) return 'knee.mp4?v=3';
       return '';
@@ -144,17 +144,12 @@
           zoom = 1;
           video.style.transform = 'scale(1)';
 
-                    // Точная цветокоррекция прямо в браузере
-          if (target.startsWith('heart.mp4')) {
-            // Убираем белёсую "замшу" и лишний свет: глубокий благородный красный + чёткие тени
-            video.style.filter = 'brightness(0.76) contrast(1.48) saturate(1.08)';
-          } else if (target.startsWith('knee.mp4')) {
-            // Чистый белый цвет без сепии, но с глубокими тенями для объёма
+          // Для нового heart.mp4 фильтр отключён — цвета идут напрямую из Blender
+          if (target.startsWith('knee.mp4')) {
             video.style.filter = 'brightness(1.02) contrast(1.32)';
           } else {
             video.style.filter = 'none';
           }
-
 
           video.src = target;
           video.style.display = 'block';
