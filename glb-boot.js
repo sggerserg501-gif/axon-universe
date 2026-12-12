@@ -111,7 +111,7 @@
     });
     box.insertBefore(video, box.firstChild);
 
-    // Бесшовный перезапуск без микрозадержки на стыке
+      // Бесшовный перезапуск без микрозадержки на стыке
     video.addEventListener('timeupdate', () => {
       if (video.duration && video.currentTime >= video.duration - 0.08) {
         video.currentTime = 0.02;
