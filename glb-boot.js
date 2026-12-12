@@ -25,7 +25,7 @@
     };
     hideLegacy();
 
-    // Мгновенный визуальный отклик (нажатие) для всех кнопок на странице
+    // Мгновенный визуальный отклик при нажатии на любую кнопку
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (!btn) return;
@@ -41,7 +41,6 @@
       });
     });
 
-    // Если пользователь начал крутить 3D-модель вручную — снимаем фиксацию ракурса
     box.addEventListener('pointerdown', () => {
       camBtns.forEach((b) => b.classList.remove('is-fixed'));
     });
@@ -49,20 +48,7 @@
     // Фиксация кнопки "Подробный режим"
     if (btnDoctor) {
       btnDoctor.addEventListener('click', () => {
-        setTimeout(() => {
-          const isDoc = document.body.classList.contains('doctor-mode') || btnDoctor.classList.contains('active');
-          btnDoctor.classList.toggle('is-fixed', isDoc || !btnDoctor.classList.contains('is-fixed'));
-        }, 20);
-      });
-    }
-
-    // Фиксация кнопки "Прозрачность"
-    if (btnXray) {
-      btnXray.addEventListener('click', () => {
-        setTimeout(() => {
-          const active = btnXray.classList.contains('active') || !btnXray.classList.contains('is-fixed');
-          btnXray.classList.toggle('is-fixed', active);
-        }, 20);
+        btnDoctor.classList.toggle('is-fixed');
       });
     }
 
@@ -152,18 +138,11 @@
 
     if (btnPause) {
       btnPause.addEventListener('click', () => {
-        if (currentSrc) {
-          isPaused = !isPaused;
-          if (isPaused) video.pause();
-          else video.play().catch(() => {});
-          updatePauseButtonUI(isPaused);
-        } else {
-          // Для 3D-режима (когда видео выключено) синхронизируем фиксацию через небольшую задержку
-          setTimeout(() => {
-            const paused3d = btnPause.classList.contains('active') || btnPause.textContent.includes('Пуск') || btnPause.textContent.includes('Продолж') || !btnPause.classList.contains('is-fixed');
-            btnPause.classList.toggle('is-fixed', paused3d);
-          }, 20);
-        }
+        if (!currentSrc) return;
+        isPaused = !isPaused;
+        if (isPaused) video.pause();
+        else video.play().catch(() => {});
+        updatePauseButtonUI(isPaused);
       });
     }
 
@@ -176,7 +155,7 @@
 
       const stages = Array.from(document.querySelectorAll('.stage-btn'));
       const activeStage = stages.findIndex((el) => el.classList.contains('active'));
-      const isXray = btnXray && (btnXray.classList.contains('active') || btnXray.classList.contains('is-fixed'));
+      const isXray = btnXray && btnXray.classList.contains('active');
 
       // 1. Позвоночник
       if ((activeIdx === 0 || title.includes('позвоночник') || title.includes('spine') || title.includes('columna') || title.includes('wirbelsäule') || title.includes('脊柱')) && !isXray) {
@@ -206,11 +185,6 @@
       const target = getTargetVideo();
       const oldCanvas = box.querySelector(':scope > canvas');
       if (window.GLB && window.GLB.div) window.GLB.div.style.display = 'none';
-
-      // Синхронизируем состояние кнопки Прозрачность, если она переключилась из main.js
-      if (btnXray && btnXray.classList.contains('active')) {
-        btnXray.classList.add('is-fixed');
-      }
 
       if (target) {
         if (oldCanvas) oldCanvas.style.display = 'none';
@@ -242,3 +216,14 @@
         video.pause();
         video.style.display = 'none';
         video.style.filter = 'none';
+        if (oldCanvas) oldCanvas.style.display = 'block';
+        if (labelsLayer) labelsLayer.style.display = 'block';
+      }
+    }
+
+    setInterval(syncVideo, 150);
+  }
+
+  if (document.readyState === 'complete') setTimeout(initVideoOrgans, 50);
+  else window.addEventListener('load', () => setTimeout(initVideoOrgans, 50));
+})();
