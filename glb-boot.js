@@ -197,13 +197,7 @@
           updatePauseButtonUI(false);
           camBtns.forEach((b) => b.classList.remove('is-fixed'));
 
-          if (target.startsWith('heart.mp4')) {
-            video.style.filter = 'brightness(1.38) contrast(1.08)';
-          } else if (target.startsWith('knee.mp4')) {
-            video.style.filter = 'brightness(1.28) contrast(1.12)';
-          } else {
-            video.style.filter = 'none';
-          }
+           video.style.filter = 'none';
 
           video.src = target;
           video.style.display = 'block';
