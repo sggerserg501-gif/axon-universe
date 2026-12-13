@@ -175,9 +175,9 @@
       if (activeIdx === 2 || title.includes('нейрон') || title.includes('neuron')) return 'neuron.mp4?v=3';
       if (activeIdx === 3 || title.includes('сосуды мозга') || title.includes('vessels')) return 'vessels.mp4?v=3';
       if (activeIdx === 4 || title.includes('шейн') || title.includes('cervical')) return 'cervical.mp4?v=3';
-      if (activeIdx === 5 || title.includes('сердц') || title.includes('heart')) return 'heart.mp4?v=4';
+      if (activeIdx === 5 || title.includes('сердц') || title.includes('heart')) return 'heart.mp4?v=5';
       if (activeIdx === 6 || title.includes('вен') || title.includes('veins')) return 'veins.mp4?v=3';
-      if (activeIdx === 7 || title.includes('колен') || title.includes('knee') || title.includes('rodilla') || title.includes('knie') || title.includes('膝')) return 'knee.mp4?v=3';
+      if (activeIdx === 7 || title.includes('колен') || title.includes('knee') || title.includes('rodilla') || title.includes('knie') || title.includes('膝')) return 'knee.mp4?v=4';
       return '';
     }
 
