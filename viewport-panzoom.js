@@ -4,26 +4,15 @@
   const labelsBox = document.getElementById('labels-layer');
   if (!viewport || !canvasBox) return;
 
-  // Создаём единую сцену, чтобы видео и будущие метки двигались строго синхронно
-  const stage = document.createElement('div');
-  stage.id = 'atlas-panzoom-stage';
-  stage.style.cssText = [
-    'position:absolute',
-    'inset:0',
-    'width:100%',
-    'height:100%',
-    'transform-origin:center center',
-    'will-change:transform',
-    'cursor:grab'
-  ].join(';');
-
-  viewport.insertBefore(stage, canvasBox);
-  stage.appendChild(canvasBox);
-  if (labelsBox) stage.appendChild(labelsBox);
-
-  // Отключаем стандартный скролл/зум браузера внутри окна просмотра для всех сенсорных экранов
   viewport.style.touchAction = 'none';
   viewport.style.overflow = 'hidden';
+
+  [canvasBox, labelsBox].forEach((el) => {
+    if (!el) return;
+    el.style.transformOrigin = 'center center';
+    el.style.willChange = 'transform';
+  });
+  canvasBox.style.cursor = 'grab';
 
   let scale = 1;
   let tx = 0;
@@ -54,8 +43,13 @@
   }
 
   function render(smooth) {
-    stage.style.transition = smooth ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-    stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+    const tr = smooth ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+    const val = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+    [canvasBox, labelsBox].forEach((el) => {
+      if (!el) return;
+      el.style.transition = tr;
+      el.style.transform = val;
+    });
   }
 
   function setZoom(nextScale, smooth) {
@@ -75,7 +69,6 @@
     return Math.hypot(p1.x - p2.x, p1.y - p2.y);
   }
 
-  // Единый обработчик для мыши, пальцев (телефон/планшет) и стилуса (сенсорный монитор)
   viewport.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button, .camera-toolbar, .stage-selector')) return;
 
@@ -94,7 +87,7 @@
       isPanning = true;
       panStartX = e.clientX - tx;
       panStartY = e.clientY - ty;
-      stage.style.cursor = 'grabbing';
+      canvasBox.style.cursor = 'grabbing';
     } else if (pointers.size === 2) {
       isPanning = false;
       const [p1, p2] = Array.from(pointers.values());
@@ -126,7 +119,7 @@
     if (pointers.size === 0) {
       isPanning = false;
       pinchStartDist = 0;
-      stage.style.cursor = 'grab';
+      canvasBox.style.cursor = 'grab';
     } else if (pointers.size === 1) {
       const [rem] = Array.from(pointers.values());
       isPanning = true;
@@ -138,7 +131,6 @@
   viewport.addEventListener('pointerup', releasePointer);
   viewport.addEventListener('pointercancel', releasePointer);
 
-  // Зум колёсиком мыши и тачпадом ноутбука
   viewport.addEventListener('wheel', (e) => {
     if (e.target.closest('button, .camera-toolbar, .stage-selector')) return;
     e.preventDefault();
@@ -146,7 +138,6 @@
     setZoom(scale * step, false);
   }, { passive: false });
 
-  // Перехват штатных кнопок "+" и "-" на панели, чтобы не было конфликта масштабов
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
@@ -163,13 +154,11 @@
       return;
     }
 
-    // Возврат органа в центр при смене раздела, стадии или нажатии "Спереди"
     if (btn.closest('.section-list, .stage-selector') || btn.id === 'cam-front') {
       resetView();
     }
   }, true);
 
-  // Публичный метод на будущее для плавного наведения на конкретную точку органа
   window.AtlasViewport = {
     reset: resetView,
     focus: function (targetScale, offsetX, offsetY) {
